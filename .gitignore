@@ -1,0 +1,13 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Large datasets
+*.csv
+*.zip
