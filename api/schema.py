@@ -17,7 +17,7 @@ class LoanApplication(BaseModel):
 
     AMT_CREDIT: float
 
-    AMT_ANNUITY: float  
+    AMT_ANNUITY: float
 
     AMT_GOODS_PRICE: float
 

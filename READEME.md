@@ -1,289 +1,144 @@
 # 💳 Credit Risk Assessment System
 
-An End-to-End Machine Learning project that predicts whether a customer is likely to default on a loan using the Home Credit Default Risk dataset.
-
-This project demonstrates the complete Machine Learning lifecycle, including data preprocessing, feature engineering, model training, explainability, experiment tracking, and API deployment.
+An end-to-end Machine Learning project that predicts whether a loan applicant is likely to default using customer financial and demographic information.
 
 ---
 
 # 🚀 Project Overview
 
-Financial institutions need to assess the creditworthiness of loan applicants before approving loans. This project uses Machine Learning to predict customer default risk, helping banks make data-driven lending decisions.
+Financial institutions face significant losses due to loan defaults. This project builds an intelligent Credit Risk Assessment System that predicts whether a customer is a high-risk or low-risk borrower.
+
+The project demonstrates the complete machine learning lifecycle from raw data preprocessing to deployment with FastAPI.
 
 ---
 
 # 🎯 Business Problem
 
-Banks face significant financial losses due to loan defaults. By predicting high-risk customers before loan approval, financial institutions can:
+Banks receive thousands of loan applications daily.
 
-- Reduce bad loans
-- Improve loan approval decisions
-- Minimize financial risk
-- Increase customer retention
+Manual credit evaluation is:
 
----
+- Time-consuming
+- Expensive
+- Error-prone
 
-# 📂 Dataset
-
-**Dataset:** Home Credit Default Risk
-
-- 307,511 loan applications
-- 122 customer-related features
-- Binary target variable (`TARGET`)
-  - `0` → Customer will repay the loan
-  - `1` → Customer is likely to default
-
-Dataset Source:
-https://www.kaggle.com/competitions/home-credit-default-risk
+This system automates loan risk prediction using Machine Learning.
 
 ---
 
-# 🛠️ Tech Stack
+# Dataset
 
-### Programming
+Home Credit Default Risk Dataset
+
+Target Variable
+
+- TARGET = 1 → Customer likely to default
+- TARGET = 0 → Customer likely to repay
+
+---
+
+# Technologies Used
 
 - Python
-
-### Data Analysis
-
 - Pandas
 - NumPy
-
-### Visualization
-
-- Matplotlib
-- Plotly
-
-### Machine Learning
-
 - Scikit-learn
 - LightGBM
-- XGBoost
-
-### Explainable AI
-
-- SHAP
-
-### Experiment Tracking
-
-- MLflow
-
-### API Deployment
-
 - FastAPI
+- SHAP
+- MLflow
+- Joblib
+- Git
+- GitHub
 
 ---
 
-# 📌 Project Workflow
+# Machine Learning Workflow
 
-```
-Business Problem
-        │
-        ▼
-Data Validation
-        │
-        ▼
-Data Cleaning
-        │
-        ▼
-Exploratory Data Analysis
-        │
-        ▼
-Feature Engineering
-        │
-        ▼
-Preprocessing Pipeline
-        │
-        ▼
-Model Training
-        │
-        ▼
-Hyperparameter Tuning
-        │
-        ▼
-SHAP Explainability
-        │
-        ▼
-MLflow Tracking
-        │
-        ▼
-FastAPI Deployment
-```
+1. Data Validation
+2. Data Cleaning
+3. Exploratory Data Analysis
+4. Feature Engineering
+5. Data Preprocessing
+6. Handling Class Imbalance using SMOTE
+7. Model Training
+8. Hyperparameter Tuning
+9. SHAP Explainability
+10. MLflow Experiment Tracking
+11. FastAPI Deployment
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```
-Credit_Risk_Assessment/
+Credit_Risk_Assessment
+
 │
-├── api/
-│   ├── main.py
-│   ├── schema.py
-│   └── utils.py
+
+├── api
+
+│ ├── main.py
+
+│ ├── schema.py
+
+│ └── utils.py
+
 │
-├── data/
-│   ├── raw/
-│   └── processed/
-│
-├── models/
-│   ├── lightgbm_tuned.pkl
-│   └── preprocessor.pkl
-│
-├── notebooks/
-│
-├── mlruns/
-│
+
+├── data
+
+├── models
+
+├── notebooks
+
+├── reports
+
 ├── README.md
+
 ├── requirements.txt
-└── LICENSE
+
+└── .gitignore
+
 ```
 
 ---
 
-# 📊 Machine Learning Pipeline
+# Model Used
 
-### Data Validation
+LightGBM Classifier
 
-- Missing value analysis
-- Duplicate detection
-- Data type validation
-
-### Data Cleaning
-
-- Missing value imputation
-- Feature selection
-- Outlier handling
-
-### Exploratory Data Analysis
-
-- Target distribution
-- Numerical analysis
-- Categorical analysis
-- Correlation analysis
-
-### Feature Engineering
-
-Created custom business features including:
-
-- Age
-- Employment Years
-- Credit-to-Income Ratio
-- Annuity-to-Income Ratio
-- Goods Price Ratio
-- Income Per Child
-- Credit Per Family Member
-
----
-
-# 🤖 Models Trained
-
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-- LightGBM
-
-Best performing model:
-
-✅ LightGBM
-
----
-
-# 📈 Model Evaluation
-
-Evaluation Metrics:
+Evaluation Metrics
 
 - Accuracy
 - Precision
 - Recall
 - F1 Score
-- ROC-AUC Score
-
-Hyperparameter tuning performed using **RandomizedSearchCV**.
+- ROC-AUC
 
 ---
 
-# 🔍 Explainable AI
+# API Endpoints
 
-SHAP (SHapley Additive Explanations) was used to:
-
-- Explain model predictions
-- Identify important features
-- Improve model transparency
-
----
-
-# 📊 MLflow
-
-MLflow was used for:
-
-- Experiment tracking
-- Hyperparameter logging
-- Metric logging
-- Model versioning
-
----
-
-# 🌐 FastAPI
-
-Developed a REST API for real-time credit risk prediction.
-
-Endpoints:
-
-```
 GET /
-```
 
-```
+Returns API status
+
 POST /predict
-```
+
+Predicts loan default probability.
 
 ---
 
-# 📦 Installation
+# FastAPI
 
-Clone the repository:
-
-```bash
-git clone https://github.com/your-username/Credit_Risk_Assessment.git
-```
-
-Move into the project folder:
-
-```bash
-cd Credit_Risk_Assessment
-```
-
-Create a virtual environment:
-
-```bash
-python -m venv venv
-```
-
-Activate the environment:
-
-Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# ▶️ Run FastAPI
+Run
 
 ```bash
 uvicorn api.main:app --reload
 ```
 
-Open:
+Open
 
 ```
 http://127.0.0.1:8000/docs
@@ -291,27 +146,24 @@ http://127.0.0.1:8000/docs
 
 ---
 
-# 📌 Future Improvements
+# Future Improvements
 
-- Docker containerization
-- PostgreSQL integration
-- CI/CD pipeline
-- Cloud deployment (Render/Azure/AWS)
-- Model monitoring
-- Automated retraining
+- Docker Deployment
+- CI/CD Pipeline
+- Cloud Deployment
+- Streamlit Dashboard
+- Model Monitoring
 
 ---
 
-# 👨‍💻 Author
+# Author
 
 **Pratik Khetmalis**
 
-LinkedIn:
-https://www.linkedin.com/in/pk6959
+LinkedIn
 
-GitHub:
+https://linkedin.com/in/pk6959
+
+GitHub
+
 https://github.com/Pratik0718
-
----
-
-# ⭐ If you found this project helpful, consider giving it a Star!

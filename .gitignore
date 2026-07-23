@@ -1,13 +1,42 @@
 # Python
-venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# VS Code
+.vscode/
 
 # MLflow
 mlruns/
 mlflow.db
 
-# Large datasets
-*.csv
-*.zip
+# Data Files
+data/raw/
+archive.zip
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Model Cache
+*.tmp
+
+# Ignore unnecessary datasets
+application_train.csv
+application_train_clean.csv
+application_train_engineered.csv
+application_test.csv
+
+# Python Environment
+.python-version
